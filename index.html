@@ -51,7 +51,6 @@
       position: relative;
     }
 
-    /* شاشة تسجيل الدخول */
     .login-screen {
       background: rgba(14, 30, 59, 0.94);
       border: 1px solid rgba(255, 255, 255, 0.09);
@@ -72,7 +71,7 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      background: linear-gradient(90deg, rgba(37, 211, 102, 0.2), rgba(24, 168, 255, 0.16));
+      background: linear-gradient(90deg, rgba(37, 211, 102, 0.22), rgba(24, 168, 255, 0.16));
       border: 1px solid rgba(37, 211, 102, 0.55);
       color: #ffffff;
       text-decoration: none;
@@ -81,11 +80,6 @@
       font-size: 13px;
       font-weight: 800;
       box-shadow: 0 6px 18px rgba(37, 211, 102, 0.18);
-      transition: transform 0.15s;
-    }
-
-    .site-wa-pill:active {
-      transform: scale(0.97);
     }
 
     .site-wa-dot {
@@ -200,12 +194,6 @@
       font-weight: 800;
       cursor: pointer;
       box-shadow: 0 10px 24px rgba(24, 168, 255, 0.25);
-      transition: transform 0.15s, opacity 0.2s;
-    }
-
-    .connect-btn:disabled {
-      opacity: 0.65;
-      cursor: wait;
     }
 
     .connect-btn:active {
@@ -219,7 +207,6 @@
       color: var(--text-muted);
     }
 
-    /* التطبيق بعد تسجيل الدخول */
     .main-app {
       display: none;
     }
@@ -271,7 +258,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 155px;
+      max-width: 145px;
     }
 
     .top-right-tools {
@@ -309,7 +296,6 @@
       display: block;
     }
 
-    /* بطاقة الحساب الذهبية */
     .account-card {
       background: linear-gradient(135deg, rgba(255, 184, 48, 0.24), rgba(255, 122, 0, 0.14), rgba(24, 168, 255, 0.12));
       border: 1px solid rgba(255, 184, 48, 0.45);
@@ -356,119 +342,4 @@
 
     .settings-box {
       background: var(--bg-card);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 18px;
-      overflow: hidden;
-    }
-
-    .setting-row {
-      width: 100%;
-      background: transparent;
-      border: none;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      padding: 14px;
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      text-align: right;
-      cursor: pointer;
-    }
-
-    .setting-row:last-child {
-      border-bottom: none;
-    }
-
-    .row-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .row-icon {
-      font-size: 18px;
-    }
-
-    .row-title {
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .row-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .row-value {
-      font-size: 12px;
-      color: var(--accent-blue);
-      font-weight: 700;
-    }
-
-    .notif-pill {
-      background: var(--accent-orange);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    /* شريط تصنيفات الباقات */
-    .cat-filter-bar {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 10px;
-      margin-bottom: 10px;
-      scrollbar-width: none;
-    }
-
-    .cat-filter-bar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .cat-chip {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-
-    .cat-chip.active {
-      background: linear-gradient(90deg, var(--accent-blue), var(--accent-orange));
-      border-color: transparent;
-      color: #fff;
-    }
-
-    /* شبكة القنوات والأفلام والمسلسلات */
-    .category-block {
-      margin-bottom: 18px;
-    }
-
-    .category-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      padding: 0 2px;
-    }
-
-    .category-title {
-      font-size: 14px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .count-pill {
-      background: rgba(24, 168, 255, 0.16);
-      border: 1px
+      border: 1px solid rgba(255, 255,
