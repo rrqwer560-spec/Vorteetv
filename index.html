@@ -7,6 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>VORTEETV</title>
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
   <style>
     :root {
       --bg-dark: #060e1d;
@@ -52,17 +53,57 @@
 
     /* شاشة تسجيل الدخول */
     .login-screen {
-      background: rgba(14, 30, 59, 0.92);
+      background: rgba(14, 30, 59, 0.94);
       border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 26px;
-      padding: 26px 18px 24px;
+      padding: 24px 18px 22px;
       box-shadow: 0 22px 55px rgba(0, 0, 0, 0.6);
-      margin-top: 8px;
+      margin-top: 6px;
+    }
+
+    .login-top-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .site-wa-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: linear-gradient(90deg, rgba(37, 211, 102, 0.2), rgba(24, 168, 255, 0.16));
+      border: 1px solid rgba(37, 211, 102, 0.55);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.18);
+      transition: transform 0.15s;
+    }
+
+    .site-wa-pill:active {
+      transform: scale(0.97);
+    }
+
+    .site-wa-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #25d366;
+      color: #05160b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 900;
     }
 
     .login-brand {
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .brand-logo {
@@ -87,9 +128,9 @@
 
     .screen-title {
       text-align: center;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 800;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       color: #f4f8ff;
     }
 
@@ -162,6 +203,11 @@
       transition: transform 0.15s, opacity 0.2s;
     }
 
+    .connect-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
     .connect-btn:active {
       transform: scale(0.985);
     }
@@ -186,17 +232,19 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(14, 30, 59, 0.92);
+      gap: 8px;
+      background: rgba(14, 30, 59, 0.94);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 18px;
-      padding: 10px 14px;
+      padding: 10px 12px;
       margin-bottom: 14px;
     }
 
     .top-brand-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
+      min-width: 0;
     }
 
     .top-mini-logo {
@@ -205,6 +253,7 @@
       border-radius: 10px;
       object-fit: cover;
       border: 1px solid rgba(24, 168, 255, 0.5);
+      flex-shrink: 0;
     }
 
     .top-title {
@@ -219,6 +268,17 @@
     .top-sub {
       font-size: 11px;
       color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 155px;
+    }
+
+    .top-right-tools {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
     }
 
     .search-mini-btn {
@@ -284,6 +344,7 @@
       font-size: 12px;
       color: #dce7f8;
       line-height: 1.7;
+      flex-wrap: wrap;
     }
 
     .section-label {
@@ -355,6 +416,38 @@
       border-radius: 999px;
     }
 
+    /* شريط تصنيفات الباقات */
+    .cat-filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .cat-filter-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .cat-chip.active {
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-orange));
+      border-color: transparent;
+      color: #fff;
+    }
+
     /* شبكة القنوات والأفلام والمسلسلات */
     .category-block {
       margin-bottom: 18px;
@@ -369,7 +462,7 @@
     }
 
     .category-title {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -378,486 +471,4 @@
 
     .count-pill {
       background: rgba(24, 168, 255, 0.16);
-      border: 1px solid rgba(24, 168, 255, 0.35);
-      color: #7cd0ff;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .media-card {
-      background: var(--bg-card);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.15s, border-color 0.2s;
-    }
-
-    .media-card:hover {
-      border-color: var(--accent-orange);
-      transform: translateY(-2px);
-    }
-
-    .channel-thumb {
-      height: 76px;
-      background: linear-gradient(145deg, #162d57, #0b172e);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      font-weight: 900;
-      color: var(--accent-gold);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      padding: 6px;
-      text-align: center;
-    }
-
-    .poster-thumb {
-      height: 126px;
-      background-size: cover;
-      background-position: center;
-      background-color: #132547;
-      position: relative;
-    }
-
-    .media-name {
-      padding: 8px 6px;
-      font-size: 11px;
-      font-weight: 700;
-      text-align: center;
-      line-height: 1.35;
-      color: #eef4ff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* قسم تواصل معنا - واتساب */
-    .social-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: 10px;
-    }
-
-    .wa-card-btn {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(37, 211, 102, 0.14);
-      border: 1px solid rgba(37, 211, 102, 0.45);
-      color: #fff;
-      text-decoration: none;
-      padding: 10px 14px;
-      border-radius: 14px;
-      font-size: 13px;
-      font-weight: 800;
-    }
-
-    .wa-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: #25d366;
-      color: #06140b;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      font-weight: 900;
-    }
-
-    /* قوائم التشغيل المحفوظة */
-    .playlist-item {
-      background: var(--bg-card-2);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      padding: 12px;
-      margin-top: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 6px;
-    }
-
-    .use-btn {
-      background: rgba(24, 168, 255, 0.18);
-      color: #82d3ff;
-      border: 1px solid rgba(24, 168, 255, 0.4);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .delete-btn {
-      background: rgba(239, 68, 68, 0.16);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      border-radius: 8px;
-      padding: 6px 10px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* نافذة اختيار اللغة */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 15, 0.8);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 90;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 420px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 18px;
-      max-height: 82vh;
-      overflow-y: auto;
-    }
-
-    .modal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .modal-title {
-      font-size: 16px;
-      font-weight: 800;
-    }
-
-    .close-modal-btn {
-      background: rgba(255, 255, 255, 0.08);
-      border: none;
-      color: #fff;
-      width: 32px;
-      height: 32px;
-      border-radius: 10px;
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    .lang-option {
-      width: 100%;
-      background: var(--input-bg);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      padding: 11px 14px;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-      cursor: pointer;
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .lang-option.selected {
-      border-color: var(--accent-orange);
-      background: rgba(255, 122, 0, 0.14);
-    }
-
-    .lang-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .lang-flag {
-      font-size: 20px;
-    }
-
-    /* مشغل الفيديو */
-    .player-box {
-      width: 100%;
-      border-radius: 14px;
-      background: #000;
-      margin-bottom: 12px;
-      max-height: 240px;
-    }
-
-    .status-toast {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 700;
-      text-align: center;
-      background: rgba(24, 168, 255, 0.16);
-      border: 1px solid rgba(24, 168, 255, 0.45);
-      color: #cbeeff;
-      display: none;
-    }
-
-    .status-toast.show {
-      display: block;
-    }
-
-    /* شريط التنقل السفلي */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 480px;
-      background: rgba(8, 18, 37, 0.96);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid rgba(255, 255, 255, 0.09);
-      display: none;
-      grid-template-columns: repeat(5, 1fr);
-      padding: 7px 6px 10px;
-      z-index: 60;
-    }
-
-    .bottom-nav.active {
-      display: grid;
-    }
-
-    .nav-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      padding: 6px 2px;
-      border-radius: 14px;
-      cursor: pointer;
-      font-size: 11px;
-      font-weight: 700;
-      transition: background 0.2s, color 0.2s;
-    }
-
-    .nav-btn .nav-ico {
-      font-size: 18px;
-      line-height: 1;
-    }
-
-    .nav-btn.active {
-      background: rgba(255, 184, 48, 0.18);
-      color: var(--accent-gold);
-    }
-  </style>
-</head>
-<body>
-  <div class="app-shell">
-    <!-- شاشة تسجيل الدخول الرئيسية -->
-    <section id="loginScreen" class="login-screen">
-      <div class="login-brand">
-        <img src="IMG-20261117-WA0000.jpg" alt="VORTEETV" class="brand-logo" />
-        <div class="brand-title">VORTEE<span>TV</span></div>
-      </div>
-
-      <h1 class="screen-title">إنشاء قائمة تشغيل جديدة</h1>
-
-      <form id="loginForm">
-        <div class="field-group">
-          <input type="text" id="playlistNameInput" class="field-input" placeholder="اسم قائمة التشغيل" required />
-          <span class="field-icon">☰</span>
-        </div>
-
-        <div class="field-group">
-          <input type="text" id="usernameInput" class="field-input" placeholder="اسم المستخدم" required />
-          <span class="field-icon">👤</span>
-        </div>
-
-        <div class="field-group has-eye">
-          <input type="password" id="passwordInput" class="field-input" placeholder="كلمة المرور" required />
-          <button type="button" id="togglePassBtn" class="toggle-pass-btn" aria-label="إظهار أو إخفاء كلمة المرور">👁</button>
-          <span class="field-icon">🔒</span>
-        </div>
-
-        <div class="field-group">
-          <input type="text" id="serverUrlInput" class="field-input" placeholder="السيرفر (مثال: http://domain.com:8080)" required />
-          <span class="field-icon">🔗</span>
-        </div>
-
-        <button type="submit" class="connect-btn">اتصال</button>
-      </form>
-
-      <div id="loginToast" class="status-toast"></div>
-      <p class="local-note">🔒 يتم تخزين جميع البيانات بأمان على جهازك</p>
-    </section>
-
-    <!-- التطبيق الكامل بعد تسجيل الدخول -->
-    <main id="mainApp" class="main-app">
-      <header class="top-bar">
-        <div class="top-brand-left">
-          <img src="IMG-20261117-WA0000.jpg" alt="VORTEETV" class="top-mini-logo" />
-          <div>
-            <div class="top-title">VORTEE<span>TV</span></div>
-            <div class="top-sub" id="headerAccountSubtitle">حساب نشط</div>
-          </div>
-        </div>
-        <button type="button" id="toggleSearchBtn" class="search-mini-btn" aria-label="بحث">🔍</button>
-      </header>
-
-      <div id="searchBoxWrap" class="search-box-wrap">
-        <div class="field-group" style="margin-bottom:0;">
-          <input type="search" id="globalSearchInput" class="field-input" placeholder="ابحث في القنوات، الأفلام، أو المسلسلات..." />
-          <span class="field-icon">🔎</span>
-        </div>
-      </div>
-
-      <!-- 1. الرئيسية -->
-      <section id="homeView" class="page-view active">
-        <div class="account-card">
-          <div class="account-top">
-            <strong id="homeAccountTitle">VORTEETV الحساب</strong>
-            <span class="badge-active" id="homeRemainingBadge">الوقت المتبقي: 30 يوم</span>
-          </div>
-          <div class="account-meta">
-            <div>مزود الخدمة: <strong id="homeProviderText">VORTEETV</strong></div>
-            <div>الحالة: <strong style="color:#4ade80;" id="homeStatusText">متصل</strong></div>
-          </div>
-        </div>
-
-        <div class="section-label">الوصول السريع</div>
-        <div class="settings-box">
-          <button type="button" class="setting-row" onclick="switchMainTab('liveView')">
-            <div class="row-right">
-              <span class="row-icon">📺</span>
-              <div>
-                <div class="row-title">البث المباشر</div>
-                <div class="row-sub" id="quickLiveSub">الرياضة والقنوات المباشرة</div>
-              </div>
-            </div>
-            <span>‹</span>
-          </button>
-          <button type="button" class="setting-row" onclick="switchMainTab('moviesView')">
-            <div class="row-right">
-              <span class="row-icon">🎬</span>
-              <div>
-                <div class="row-title">الأفلام</div>
-                <div class="row-sub" id="quickMoviesSub">أحدث الأفلام والمكتبة</div>
-              </div>
-            </div>
-            <span>‹</span>
-          </button>
-          <button type="button" class="setting-row" onclick="switchMainTab('seriesView')">
-            <div class="row-right">
-              <span class="row-icon">🎞️</span>
-              <div>
-                <div class="row-title">المسلسلات</div>
-                <div class="row-sub" id="quickSeriesSub">المسلسلات العربية والعالمية</div>
-              </div>
-            </div>
-            <span>‹</span>
-          </button>
-        </div>
-
-        <div class="section-label">قوائم التشغيل الرئيسية</div>
-        <div id="mainPlaylistsPreview"></div>
-      </section>
-
-      <!-- 2. البث المباشر -->
-      <section id="liveView" class="page-view">
-        <div id="liveCategoriesContainer"></div>
-      </section>
-
-      <!-- 3. أفلام -->
-      <section id="moviesView" class="page-view">
-        <div id="moviesCategoriesContainer"></div>
-      </section>
-
-      <!-- 4. مسلسلات -->
-      <section id="seriesView" class="page-view">
-        <div id="seriesCategoriesContainer"></div>
-      </section>
-
-      <!-- 5. الإعدادات -->
-      <section id="settingsView" class="page-view">
-        <h2 class="screen-title" style="margin-bottom:12px;">الإعدادات</h2>
-
-        <div class="account-card">
-          <div class="account-top">
-            <strong id="settingsAccountName">VORTEETV الحساب</strong>
-            <span class="badge-active" id="settingsRemainingText">30 يوم</span>
-          </div>
-          <div class="account-meta">
-            <div>مزود الخدمة: <span id="settingsProviderText">VORTEETV</span></div>
-            <div>حالة الاتصال: <span id="settingsConnState">جاهز</span></div>
-          </div>
-        </div>
-
-        <div class="settings-box">
-          <button type="button" class="setting-row" id="notifBtn">
-            <div class="row-right">
-              <span class="row-icon">🔔</span>
-              <div>
-                <div class="row-title">الإشعارات</div>
-                <div class="row-sub" id="notifSub">2 جديد</div>
-              </div>
-            </div>
-            <span class="notif-pill" id="notifBadge">2</span>
-          </button>
-        </div>
-
-        <div class="section-label">المفضلة وسجل المشاهدة</div>
-        <div class="settings-box">
-          <button type="button" class="setting-row" onclick="showAppToast('تم فتح قائمة المفضلة')">
-            <div class="row-right">
-              <span class="row-icon">⭐</span>
-              <div class="row-title">المفضلة</div>
-            </div>
-            <span>‹</span>
-          </button>
-          <button type="button" class="setting-row" onclick="showAppToast('تم فتح سجل المشاهدة')">
-            <div class="row-right">
-              <span class="row-icon">🕒</span>
-              <div class="row-title">السجل</div>
-            </div>
-            <span>‹</span>
-          </button>
-          <button type="button" class="setting-row" onclick="showAppToast('تم فتح التنزيلات المحفوظة')">
-            <div class="row-right">
-              <span class="row-icon">⬇️</span>
-              <div>
-                <div class="row-title">التنزيلات</div>
-                <div class="row-sub">الأفلام والحلقات المحفوظة لاحقاً</div>
-              </div>
-            </div>
-            <span>‹</span>
-          </button>
-        </div>
-
-        <div class="section-label">المحتوى</div>
-        <div class="settings-box">
-          <button type="button" class="setting-row" id="refreshContentBtn">
-            <div class="row-right">
-              <span class="row-icon">🔄</span>
-              <div>
-                <div class="row-title">تحديث المحتوى</div>
-                <div class="row-sub" id="contentStatsText">47480 البث المباشر · 32967 أفلام · 1387
+      border: 1px
