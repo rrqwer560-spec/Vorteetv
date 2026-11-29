@@ -2,19 +2,25 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#071124" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>VORTEETV</title>
   <style>
     :root {
-      --bg-dark: #071124;
-      --bg-card: #0d1c38;
-      --input-bg: #112345;
-      --row-bg: #10203e;
-      --border: #203b6d;
+      --bg-dark: #060e1d;
+      --bg-card: #0e1e3b;
+      --bg-card-2: #13274d;
+      --input-bg: #112242;
+      --border: #223f73;
       --accent-blue: #18a8ff;
       --accent-orange: #ff7a00;
+      --accent-gold: #ffb830;
       --text-main: #ffffff;
       --text-muted: #9eb3d4;
+      --success: #22c55e;
+      --danger: #ef4444;
     }
 
     * {
@@ -22,145 +28,87 @@
       margin: 0;
       padding: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #132c59 0%, var(--bg-dark) 72%);
+      color: var(--text-main);
+      overflow-x: hidden;
     }
 
     body {
-      min-height: 100vh;
-      background: radial-gradient(circle at top, #122952 0%, var(--bg-dark) 70%);
-      color: var(--text-main);
       display: flex;
       justify-content: center;
-      padding: 18px 14px 40px;
+      padding: 14px 12px 92px;
     }
 
-    .app-container {
+    .app-shell {
       width: 100%;
-      max-width: 450px;
-      background: rgba(13, 28, 56, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 24px;
-      padding: 20px 16px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      max-width: 480px;
+      position: relative;
     }
 
-    .hero-brand {
+    /* شاشة تسجيل الدخول */
+    .login-screen {
+      background: rgba(14, 30, 59, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 26px;
+      padding: 26px 18px 24px;
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.6);
+      margin-top: 8px;
+    }
+
+    .login-brand {
       text-align: center;
-      margin-bottom: 14px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      margin-bottom: 20px;
     }
 
     .brand-logo {
       width: 96px;
       height: 96px;
       object-fit: cover;
-      border-radius: 20px;
-      border: 2px solid rgba(24, 168, 255, 0.45);
-      box-shadow: 0 0 24px rgba(24, 168, 255, 0.25);
-      margin-bottom: 8px;
+      border-radius: 22px;
+      border: 2px solid rgba(24, 168, 255, 0.55);
+      box-shadow: 0 0 28px rgba(24, 168, 255, 0.28);
+      margin-bottom: 10px;
     }
 
     .brand-title {
-      font-size: 22px;
-      font-weight: 800;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
     }
 
     .brand-title span {
       color: var(--accent-orange);
     }
 
-    .site-wa-link {
-      margin: 10px auto 0;
-      max-width: 280px;
-      background: rgba(17, 35, 69, 0.95);
-      border: 1px solid rgba(24, 168, 255, 0.4);
-      border-radius: 14px;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      color: #ffffff;
-      text-decoration: none;
-      transition: transform 0.15s, border-color 0.2s, background 0.2s;
-    }
-
-    .site-wa-link:hover,
-    .site-wa-link:active {
-      border-color: var(--accent-orange);
-      background: rgba(24, 168, 255, 0.16);
-      transform: scale(0.99);
-    }
-
-    .site-word {
-      font-size: 13px;
-      font-weight: 800;
-      color: #ffb773;
-    }
-
-    .site-phone {
-      direction: ltr;
-      font-size: 13px;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: rgba(7, 17, 36, 0.7);
-      padding: 5px;
-      border-radius: 14px;
-      margin-bottom: 18px;
-    }
-
-    .tab-btn {
-      height: 40px;
-      border: none;
-      border-radius: 10px;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: linear-gradient(90deg, var(--accent-blue), var(--accent-orange));
-      color: #fff;
-    }
-
-    .view {
-      display: none;
-    }
-
-    .view.active {
-      display: block;
-    }
-
     .screen-title {
       text-align: center;
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 16px;
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 18px;
+      color: #f4f8ff;
     }
 
     .field-group {
       position: relative;
-      margin-bottom: 12px;
+      margin-bottom: 13px;
     }
 
     .field-input {
       width: 100%;
-      height: 48px;
+      height: 50px;
       background: var(--input-bg);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 0 16px 0 42px;
+      border-radius: 15px;
+      padding: 0 16px 0 44px;
       color: var(--text-main);
       font-size: 14px;
       outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .field-input::placeholder {
@@ -169,6 +117,7 @@
 
     .field-input:focus {
       border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(24, 168, 255, 0.15);
     }
 
     .field-icon {
@@ -177,11 +126,12 @@
       top: 50%;
       transform: translateY(-50%);
       color: var(--text-muted);
+      font-size: 16px;
       pointer-events: none;
     }
 
     .has-eye .field-input {
-      padding-right: 42px;
+      padding-right: 44px;
     }
 
     .toggle-pass-btn {
@@ -193,87 +143,161 @@
       border: none;
       color: var(--text-muted);
       cursor: pointer;
-      font-size: 15px;
+      font-size: 16px;
+      padding: 4px;
     }
 
     .connect-btn {
       width: 100%;
-      height: 48px;
-      margin-top: 6px;
+      height: 50px;
+      margin-top: 8px;
       border: none;
-      border-radius: 14px;
+      border-radius: 15px;
       background: linear-gradient(90deg, var(--accent-blue), var(--accent-orange));
       color: #fff;
       font-size: 16px;
       font-weight: 800;
       cursor: pointer;
+      box-shadow: 0 10px 24px rgba(24, 168, 255, 0.25);
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    .connect-btn:active {
+      transform: scale(0.985);
     }
 
     .local-note {
-      margin-top: 10px;
+      margin-top: 12px;
       text-align: center;
       font-size: 12px;
       color: var(--text-muted);
     }
 
-    .status-msg {
-      margin-top: 10px;
-      padding: 10px;
-      border-radius: 12px;
-      font-size: 13px;
-      text-align: center;
+    /* التطبيق بعد تسجيل الدخول */
+    .main-app {
       display: none;
     }
 
-    .status-msg.success {
+    .main-app.active {
       display: block;
-      background: rgba(24, 168, 255, 0.16);
-      border: 1px solid rgba(24, 168, 255, 0.45);
     }
 
-    .section-label {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin: 16px 0 8px;
-    }
-
-    .settings-box {
-      background: var(--row-bg);
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(14, 30, 59, 0.92);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 16px;
-      overflow: hidden;
+      border-radius: 18px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
     }
 
+    .top-brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .top-mini-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(24, 168, 255, 0.5);
+    }
+
+    .top-title {
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .top-title span {
+      color: var(--accent-orange);
+    }
+
+    .top-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .search-mini-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: #fff;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .search-box-wrap {
+      display: none;
+      margin-bottom: 14px;
+    }
+
+    .search-box-wrap.open {
+      display: block;
+    }
+
+    .page-view {
+      display: none;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    /* بطاقة الحساب الذهبية */
     .account-card {
-      background: linear-gradient(135deg, rgba(24, 168, 255, 0.16), rgba(255, 122, 0, 0.12));
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 16px;
-      padding: 14px;
-      margin-bottom: 12px;
+      background: linear-gradient(135deg, rgba(255, 184, 48, 0.24), rgba(255, 122, 0, 0.14), rgba(24, 168, 255, 0.12));
+      border: 1px solid rgba(255, 184, 48, 0.45);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 14px;
     }
 
     .account-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       margin-bottom: 10px;
     }
 
     .badge-active {
-      background: rgba(255, 122, 0, 0.22);
-      color: #ffb36b;
-      border: 1px solid rgba(255, 122, 0, 0.45);
-      padding: 3px 10px;
+      background: rgba(255, 122, 0, 0.25);
+      color: #ffc285;
+      border: 1px solid rgba(255, 122, 0, 0.5);
+      padding: 4px 10px;
       border-radius: 999px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
+      white-space: nowrap;
     }
 
     .account-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
       font-size: 12px;
-      color: var(--text-muted);
+      color: #dce7f8;
       line-height: 1.7;
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin: 16px 0 8px;
+    }
+
+    .settings-box {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      overflow: hidden;
     }
 
     .setting-row {
@@ -298,7 +322,11 @@
     .row-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+    }
+
+    .row-icon {
+      font-size: 18px;
     }
 
     .row-title {
@@ -327,11 +355,132 @@
       border-radius: 999px;
     }
 
-    .playlist-item {
-      background: var(--row-bg);
+    /* شبكة القنوات والأفلام والمسلسلات */
+    .category-block {
+      margin-bottom: 18px;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+
+    .category-title {
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .count-pill {
+      background: rgba(24, 168, 255, 0.16);
+      border: 1px solid rgba(24, 168, 255, 0.35);
+      color: #7cd0ff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .media-card {
+      background: var(--bg-card);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 10px 12px;
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.2s;
+    }
+
+    .media-card:hover {
+      border-color: var(--accent-orange);
+      transform: translateY(-2px);
+    }
+
+    .channel-thumb {
+      height: 76px;
+      background: linear-gradient(145deg, #162d57, #0b172e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--accent-gold);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 6px;
+      text-align: center;
+    }
+
+    .poster-thumb {
+      height: 126px;
+      background-size: cover;
+      background-position: center;
+      background-color: #132547;
+      position: relative;
+    }
+
+    .media-name {
+      padding: 8px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.35;
+      color: #eef4ff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* قسم تواصل معنا - واتساب */
+    .social-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .wa-card-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(37, 211, 102, 0.14);
+      border: 1px solid rgba(37, 211, 102, 0.45);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .wa-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #25d366;
+      color: #06140b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    /* قوائم التشغيل المحفوظة */
+    .playlist-item {
+      background: var(--bg-card-2);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 12px;
       margin-top: 8px;
       display: flex;
       justify-content: space-between;
@@ -339,353 +488,376 @@
       gap: 8px;
     }
 
-    .delete-btn {
-      background: rgba(255, 77, 77, 0.16);
-      color: #ff9494;
-      border: 1px solid rgba(255, 77, 77, 0.35);
+    .btn-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .use-btn {
+      background: rgba(24, 168, 255, 0.18);
+      color: #82d3ff;
+      border: 1px solid rgba(24, 168, 255, 0.4);
       border-radius: 8px;
       padding: 6px 10px;
-      font-size: 12px;
+      font-size: 11px;
+      font-weight: 700;
       cursor: pointer;
+    }
+
+    .delete-btn {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* نافذة اختيار اللغة */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 15, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 90;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      max-height: 82vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .close-modal-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .lang-option {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 11px 14px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .lang-option.selected {
+      border-color: var(--accent-orange);
+      background: rgba(255, 122, 0, 0.14);
+    }
+
+    .lang-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-flag {
+      font-size: 20px;
+    }
+
+    /* مشغل الفيديو */
+    .player-box {
+      width: 100%;
+      border-radius: 14px;
+      background: #000;
+      margin-bottom: 12px;
+      max-height: 240px;
+    }
+
+    .status-toast {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      background: rgba(24, 168, 255, 0.16);
+      border: 1px solid rgba(24, 168, 255, 0.45);
+      color: #cbeeff;
+      display: none;
+    }
+
+    .status-toast.show {
+      display: block;
+    }
+
+    /* شريط التنقل السفلي */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(8, 18, 37, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      display: none;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 7px 6px 10px;
+      z-index: 60;
+    }
+
+    .bottom-nav.active {
+      display: grid;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 2px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-btn .nav-ico {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .nav-btn.active {
+      background: rgba(255, 184, 48, 0.18);
+      color: var(--accent-gold);
     }
   </style>
 </head>
 <body>
-  <main class="app-container">
-    <header class="hero-brand">
-      <img src="IMG-20261117-WA0000.jpg" alt="VORTEETV" class="brand-logo" />
-      <div class="brand-title">VORTEE<span>TV</span></div>
+  <div class="app-shell">
+    <!-- شاشة تسجيل الدخول الرئيسية -->
+    <section id="loginScreen" class="login-screen">
+      <div class="login-brand">
+        <img src="IMG-20261117-WA0000.jpg" alt="VORTEETV" class="brand-logo" />
+        <div class="brand-title">VORTEE<span>TV</span></div>
+      </div>
 
-      <a href="https://wa.me/966530588498" target="_blank" rel="noopener noreferrer" class="site-wa-link">
-        <span class="site-word">موقعنا</span>
-        <span class="site-phone"
-    </header>
-
-    <div class="tabs">
-      <button type="button" class="tab-btn active" data-tab="playlistView">قائمة التشغيل</button>
-      <button type="button" class="tab-btn" data-tab="moreView">المزيد والإعدادات</button>
-    </div>
-
-    <section id="playlistView" class="view active">
       <h1 class="screen-title">إنشاء قائمة تشغيل جديدة</h1>
 
-      <form id="playlistForm">
+      <form id="loginForm">
         <div class="field-group">
-          <input type="text" id="playlistName" class="field-input" placeholder="اسم قائمة التشغيل" required />
+          <input type="text" id="playlistNameInput" class="field-input" placeholder="اسم قائمة التشغيل" required />
           <span class="field-icon">☰</span>
         </div>
 
         <div class="field-group">
-          <input type="text" id="username" class="field-input" placeholder="اسم المستخدم" required />
+          <input type="text" id="usernameInput" class="field-input" placeholder="اسم المستخدم" required />
           <span class="field-icon">👤</span>
         </div>
 
         <div class="field-group has-eye">
-          <input type="password" id="password" class="field-input" placeholder="كلمة المرور" required />
-          <button type="button" id="togglePassword" class="toggle-pass-btn" aria-label="إظهار أو إخفاء كلمة المرور">👁</button>
+          <input type="password" id="passwordInput" class="field-input" placeholder="كلمة المرور" required />
+          <button type="button" id="togglePassBtn" class="toggle-pass-btn" aria-label="إظهار أو إخفاء كلمة المرور">👁</button>
           <span class="field-icon">🔒</span>
         </div>
 
         <div class="field-group">
-          <input type="url" id="serverUrl" class="field-input" placeholder="السيرفر" required />
+          <input type="text" id="serverUrlInput" class="field-input" placeholder="السيرفر (مثال: http://domain.com:8080)" required />
           <span class="field-icon">🔗</span>
         </div>
 
         <button type="submit" class="connect-btn">اتصال</button>
       </form>
 
-      <div id="statusMsg" class="status-msg"></div>
+      <div id="loginToast" class="status-toast"></div>
       <p class="local-note">🔒 يتم تخزين جميع البيانات بأمان على جهازك</p>
-
-      <div class="section-label">القوائم المحفوظة</div>
-      <div id="playlistsList"></div>
     </section>
 
-    <section id="moreView" class="view">
-      <h1 class="screen-title">المزيد</h1>
-
-      <div class="account-card">
-        <div class="account-top">
-          <strong id="activeAccountName">VORTEETV الحساب</strong>
-          <span class="badge-active" id="remainingTimeText">الوقت المتبقي: 30 يوم</span>
+    <!-- التطبيق الكامل بعد تسجيل الدخول -->
+    <main id="mainApp" class="main-app">
+      <header class="top-bar">
+        <div class="top-brand-left">
+          <img src="IMG-20261117-WA0000.jpg" alt="VORTEETV" class="top-mini-logo" />
+          <div>
+            <div class="top-title">VORTEE<span>TV</span></div>
+            <div class="top-sub" id="headerAccountSubtitle">حساب نشط</div>
+          </div>
         </div>
-        <div class="account-meta">
-          <div>مزود الخدمة: <span id="providerNameText">VORTEETV Server</span></div>
-          <div>حالة الاتصال: <span id="connectionStateText">جاهز</span></div>
+        <button type="button" id="toggleSearchBtn" class="search-mini-btn" aria-label="بحث">🔍</button>
+      </header>
+
+      <div id="searchBoxWrap" class="search-box-wrap">
+        <div class="field-group" style="margin-bottom:0;">
+          <input type="search" id="globalSearchInput" class="field-input" placeholder="ابحث في القنوات، الأفلام، أو المسلسلات..." />
+          <span class="field-icon">🔎</span>
         </div>
       </div>
 
-      <div class="settings-box">
-        <button type="button" class="setting-row" id="notifBtn">
-          <div class="row-right">
-            <span>🔔</span>
-            <div>
-              <div class="row-title">الإشعارات</div>
-              <div class="row-sub" id="notifSub">2 جديد</div>
+      <!-- 1. الرئيسية -->
+      <section id="homeView" class="page-view active">
+        <div class="account-card">
+          <div class="account-top">
+            <strong id="homeAccountTitle">VORTEETV الحساب</strong>
+            <span class="badge-active" id="homeRemainingBadge">الوقت المتبقي: 30 يوم</span>
+          </div>
+          <div class="account-meta">
+            <div>مزود الخدمة: <strong id="homeProviderText">VORTEETV</strong></div>
+            <div>الحالة: <strong style="color:#4ade80;" id="homeStatusText">متصل</strong></div>
+          </div>
+        </div>
+
+        <div class="section-label">الوصول السريع</div>
+        <div class="settings-box">
+          <button type="button" class="setting-row" onclick="switchMainTab('liveView')">
+            <div class="row-right">
+              <span class="row-icon">📺</span>
+              <div>
+                <div class="row-title">البث المباشر</div>
+                <div class="row-sub" id="quickLiveSub">الرياضة والقنوات المباشرة</div>
+              </div>
             </div>
-          </div>
-          <span class="notif-pill" id="notifBadge">2</span>
-        </button>
-      </div>
-
-      <div class="section-label">المفضلة وسجل المشاهدة</div>
-      <div class="settings-box">
-        <button type="button" class="setting-row" onclick="showInfoToast('تم فتح قسم المفضلة')">
-          <div class="row-right">
-            <span>⭐</span>
-            <div class="row-title">المفضلة</div>
-          </div>
-          <span>‹</span>
-        </button>
-        <button type="button" class="setting-row" onclick="showInfoToast('تم فتح سجل المشاهدة')">
-          <div class="row-right">
-            <span>🕒</span>
-            <div class="row-title">السجل</div>
-          </div>
-          <span>‹</span>
-        </button>
-        <button type="button" class="setting-row" onclick="showInfoToast('تم فتح التنزيلات المحفوظة')">
-          <div class="row-right">
-            <span>⬇️</span>
-            <div>
-              <div class="row-title">التنزيلات</div>
-              <div class="row-sub">الأفلام والحلقات المحفوظة لاحقاً</div>
+            <span>‹</span>
+          </button>
+          <button type="button" class="setting-row" onclick="switchMainTab('moviesView')">
+            <div class="row-right">
+              <span class="row-icon">🎬</span>
+              <div>
+                <div class="row-title">الأفلام</div>
+                <div class="row-sub" id="quickMoviesSub">أحدث الأفلام والمكتبة</div>
+              </div>
             </div>
-          </div>
-          <span>‹</span>
-        </button>
-      </div>
-
-      <div class="section-label">المحتوى</div>
-      <div class="settings-box">
-        <button type="button" class="setting-row" id="refreshContentBtn">
-          <div class="row-right">
-            <span>🔄</span>
-            <div>
-              <div class="row-title">تحديث المحتوى</div>
-              <div class="row-sub" id="contentStatsText">47480 البث المباشر · 32967 أفلام · 1387 ...</div>
+            <span>‹</span>
+          </button>
+          <button type="button" class="setting-row" onclick="switchMainTab('seriesView')">
+            <div class="row-right">
+              <span class="row-icon">🎞️</span>
+              <div>
+                <div class="row-title">المسلسلات</div>
+                <div class="row-sub" id="quickSeriesSub">المسلسلات العربية والعالمية</div>
+              </div>
             </div>
+            <span>‹</span>
+          </button>
+        </div>
+
+        <div class="section-label">قوائم التشغيل الرئيسية</div>
+        <div id="mainPlaylistsPreview"></div>
+      </section>
+
+      <!-- 2. البث المباشر -->
+      <section id="liveView" class="page-view">
+        <div id="liveCategoriesContainer"></div>
+      </section>
+
+      <!-- 3. أفلام -->
+      <section id="moviesView" class="page-view">
+        <div id="moviesCategoriesContainer"></div>
+      </section>
+
+      <!-- 4. مسلسلات -->
+      <section id="seriesView" class="page-view">
+        <div id="seriesCategoriesContainer"></div>
+      </section>
+
+      <!-- 5. الإعدادات -->
+      <section id="settingsView" class="page-view">
+        <h2 class="screen-title" style="margin-bottom:12px;">الإعدادات</h2>
+
+        <div class="account-card">
+          <div class="account-top">
+            <strong id="settingsAccountName">VORTEETV الحساب</strong>
+            <span class="badge-active" id="settingsRemainingText">30 يوم</span>
           </div>
-          <span>‹</span>
-        </button>
-        <button type="button" class="setting-row" id="autoUpdateBtn">
-          <div class="row-right">
-            <span>🔁</span>
-            <div>
-              <div class="row-title">التحديث التلقائي</div>
-              <div class="row-sub" id="lastSyncText">آخر تحديث: 23 نوفمبر 2026 4:31 ص</div>
+          <div class="account-meta">
+            <div>مزود الخدمة: <span id="settingsProviderText">VORTEETV</span></div>
+            <div>حالة الاتصال: <span id="settingsConnState">جاهز</span></div>
+          </div>
+        </div>
+
+        <div class="settings-box">
+          <button type="button" class="setting-row" id="notifBtn">
+            <div class="row-right">
+              <span class="row-icon">🔔</span>
+              <div>
+                <div class="row-title">الإشعارات</div>
+                <div class="row-sub" id="notifSub">2 جديد</div>
+              </div>
             </div>
-          </div>
-          <span class="row-value" id="autoUpdateMode">يدوي فقط</span>
-        </button>
-      </div>
+            <span class="notif-pill" id="notifBadge">2</span>
+          </button>
+        </div>
 
-      <div class="section-label">الإعدادات العامة</div>
-      <div class="settings-box">
-        <button type="button" class="setting-row" id="langBtn">
-          <div class="row-right">
-            <span>🌐</span>
-            <div class="row-title">لغة التطبيق</div>
-          </div>
-          <span class="row-value" id="langValue">لغة الجهاز</span>
-        </button>
-        <button type="button" class="setting-row" id="playerBtn">
-          <div class="row-right">
-            <span>▶️</span>
-            <div class="row-title">محرّك التشغيل</div>
-          </div>
-          <span class="row-value" id="playerValue">MPV</span>
-        </button>
-        <button type="button" class="setting-row" onclick="switchTab('playlistView')">
-          <div class="row-right">
-            <span>📂</span>
-            <div class="row-title">قوائم التشغيل الخاصة</div>
-          </div>
-          <span>‹</span>
-        </button>
-      </div>
-
-      <div id="moreStatusMsg" class="status-msg"></div>
-    </section>
-  </main>
-
-  <script>
-    const PLAYLISTS_KEY = "vorteetv_playlists_v1";
-    const SETTINGS_KEY = "vorteetv_settings_v1";
-
-    const defaultSettings = {
-      notifCount: 2,
-      autoUpdateMode: "يدوي فقط",
-      lastSync: "23 نوفمبر 2026 4:31 ص",
-      language: "لغة الجهاز",
-      player: "MPV"
-    };
-
-    function getSettings() {
-      try {
-        return { ...defaultSettings, ...JSON.parse(localStorage.getItem(SETTINGS_KEY)) };
-      } catch {
-        return { ...defaultSettings };
-      }
-    }
-
-    function saveSettings(next) {
-      localStorage.setItem(SETTINGS_KEY, JSON.stringify(next));
-      renderSettings();
-    }
-
-    function switchTab(tabId) {
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.tab === tabId);
-      });
-      document.querySelectorAll(".view").forEach((view) => {
-        view.classList.toggle("active", view.id === tabId);
-      });
-    }
-
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
-
-    const passwordInput = document.getElementById("password");
-    const togglePassBtn = document.getElementById("togglePassword");
-    togglePassBtn.addEventListener("click", () => {
-      passwordInput.type = passwordInput.type === "password" ? "text" : "password";
-    });
-
-    function getPlaylists() {
-      try {
-        return JSON.parse(localStorage.getItem(PLAYLISTS_KEY)) || [];
-      } catch {
-        return [];
-      }
-    }
-
-    function savePlaylists(items) {
-      localStorage.setItem(PLAYLISTS_KEY, JSON.stringify(items));
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function renderPlaylists() {
-      const items = getPlaylists();
-      const listEl = document.getElementById("playlistsList");
-      if (items.length > 0) {
-        document.getElementById("activeAccountName").textContent = items[0].name;
-        document.getElementById("providerNameText").textContent = items[0].server;
-        document.getElementById("connectionStateText").textContent = "متصل / محفوظ";
-      }
-
-      if (!items.length) {
-        listEl.innerHTML = `<div class="row-sub">لا توجد قوائم محفوظة حالياً.</div>`;
-        return;
-      }
-
-      listEl.innerHTML = items
-        .map(
-          (item, index) => `
-          <div class="playlist-item">
-            <div>
-              <div class="row-title">${escapeHtml(item.name)}</div>
-              <div class="row-sub">${escapeHtml(item.username)} · ${escapeHtml(item.server)}</div>
+        <div class="section-label">المفضلة وسجل المشاهدة</div>
+        <div class="settings-box">
+          <button type="button" class="setting-row" onclick="showAppToast('تم فتح قائمة المفضلة')">
+            <div class="row-right">
+              <span class="row-icon">⭐</span>
+              <div class="row-title">المفضلة</div>
             </div>
-            <button type="button" class="delete-btn" onclick="deletePlaylist(${index})">حذف</button>
-          </div>
-        `
-        )
-        .join("");
-    }
+            <span>‹</span>
+          </button>
+          <button type="button" class="setting-row" onclick="showAppToast('تم فتح سجل المشاهدة')">
+            <div class="row-right">
+              <span class="row-icon">🕒</span>
+              <div class="row-title">السجل</div>
+            </div>
+            <span>‹</span>
+          </button>
+          <button type="button" class="setting-row" onclick="showAppToast('تم فتح التنزيلات المحفوظة')">
+            <div class="row-right">
+              <span class="row-icon">⬇️</span>
+              <div>
+                <div class="row-title">التنزيلات</div>
+                <div class="row-sub">الأفلام والحلقات المحفوظة لاحقاً</div>
+              </div>
+            </div>
+            <span>‹</span>
+          </button>
+        </div>
 
-    function deletePlaylist(index) {
-      const items = getPlaylists();
-      items.splice(index, 1);
-      savePlaylists(items);
-      renderPlaylists();
-    }
-
-    document.getElementById("playlistForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = document.getElementById("playlistName").value.trim();
-      const username = document.getElementById("username").value.trim();
-      const password = passwordInput.value.trim();
-      const server = document.getElementById("serverUrl").value.trim();
-      if (!name || !username || !password || !server) return;
-
-      const items = getPlaylists();
-      items.unshift({ name, username, server });
-      savePlaylists(items);
-      renderPlaylists();
-      e.target.reset();
-
-      const msg = document.getElementById("statusMsg");
-      msg.textContent = `تم حفظ قائمة "${name}" وتحديث بيانات الحساب.`;
-      msg.className = "status-msg success";
-    });
-
-    function showInfoToast(text) {
-      const box = document.getElementById("moreStatusMsg");
-      box.textContent = text;
-      box.className = "status-msg success";
-    }
-
-    function renderSettings() {
-      const s = getSettings();
-      document.getElementById("notifSub").textContent = s.notifCount > 0 ? `${s.notifCount} جديد` : "لا توجد إشعارات جديدة";
-      const badge = document.getElementById("notifBadge");
-      badge.textContent = String(s.notifCount);
-      badge.style.display = s.notifCount > 0 ? "inline-block" : "none";
-
-      document.getElementById("autoUpdateMode").textContent = s.autoUpdateMode;
-      document.getElementById("lastSyncText").textContent = `آخر تحديث: ${s.lastSync}`;
-      document.getElementById("langValue").textContent = s.language;
-      document.getElementById("playerValue").textContent = s.player;
-    }
-
-    document.getElementById("notifBtn").addEventListener("click", () => {
-      const s = getSettings();
-      s.notifCount = 0;
-      saveSettings(s);
-      showInfoToast("تم عرض وتحديث الإشعارات.");
-    });
-
-    document.getElementById("refreshContentBtn").addEventListener("click", () => {
-      const s = getSettings();
-      const now = new Date();
-      s.lastSync = now.toLocaleString("ar-SA", { dateStyle: "medium", timeStyle: "short" });
-      saveSettings(s);
-      showInfoToast("تم تحديث بيانات المحتوى بنجاح.");
-    });
-
-    document.getElementById("autoUpdateBtn").addEventListener("click", () => {
-      const s = getSettings();
-      const modes = ["يدوي فقط", "عند فتح التطبيق", "كل 24 ساعة"];
-      const nextIdx = (modes.indexOf(s.autoUpdateMode) + 1) % modes.length;
-      s.autoUpdateMode = modes[nextIdx];
-      saveSettings(s);
-    });
-
-    document.getElementById("langBtn").addEventListener("click", () => {
-      const s = getSettings();
-      const langs = ["لغة الجهاز", "العربية", "English"];
-      s.language = langs[(langs.indexOf(s.language) + 1) % langs.length];
-      saveSettings(s);
-    });
-
-    document.getElementById("playerBtn").addEventListener("click", () => {
-      const s = getSettings();
-      const players = ["MPV", "EXO", "VLC"];
-      s.player = players[(players.indexOf(s.player) + 1) % players.length];
-      saveSettings(s);
-    });
-
-    renderPlaylists();
-    renderSettings();
-  </script>
-</body>
-</html>
+        <div class="section-label">المحتوى</div>
+        <div class="settings-box">
+          <button type="button" class="setting-row" id="refreshContentBtn">
+            <div class="row-right">
+              <span class="row-icon">🔄</span>
+              <div>
+                <div class="row-title">تحديث المحتوى</div>
+                <div class="row-sub" id="contentStatsText">47480 البث المباشر · 32967 أفلام · 1387
