@@ -7,7 +7,6 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>VORTEETV</title>
-  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
   <style>
     :root {
       --bg-dark: #060e1d;
@@ -20,8 +19,6 @@
       --accent-gold: #ffb830;
       --text-main: #ffffff;
       --text-muted: #9eb3d4;
-      --success: #22c55e;
-      --danger: #ef4444;
     }
 
     * {
@@ -52,10 +49,11 @@
     }
 
     .login-screen {
-      background: rgba(14, 30, 59, 0.94);
-      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: block;
+      background: rgba(14, 30, 59, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 26px;
-      padding: 24px 18px 22px;
+      padding: 22px 18px 22px;
       box-shadow: 0 22px 55px rgba(0, 0, 0, 0.6);
       margin-top: 6px;
     }
@@ -79,7 +77,6 @@
       border-radius: 999px;
       font-size: 13px;
       font-weight: 800;
-      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.18);
     }
 
     .site-wa-dot {
@@ -143,7 +140,6 @@
       color: var(--text-main);
       font-size: 14px;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .field-input::placeholder {
@@ -152,7 +148,6 @@
 
     .field-input:focus {
       border-color: var(--accent-blue);
-      box-shadow: 0 0 0 3px rgba(24, 168, 255, 0.15);
     }
 
     .field-icon {
@@ -193,11 +188,6 @@
       font-size: 16px;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(24, 168, 255, 0.25);
-    }
-
-    .connect-btn:active {
-      transform: scale(0.985);
     }
 
     .local-note {
@@ -258,7 +248,7 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 145px;
+      max-width: 140px;
     }
 
     .top-right-tools {
@@ -342,4 +332,1021 @@
 
     .settings-box {
       background: var(--bg-card);
-      border: 1px solid rgba(255, 255,
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .setting-row {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 14px;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: right;
+      cursor: pointer;
+    }
+
+    .setting-row:last-child {
+      border-bottom: none;
+    }
+
+    .row-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .row-icon {
+      font-size: 18px;
+    }
+
+    .row-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .row-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .row-value {
+      font-size: 12px;
+      color: var(--accent-blue);
+      font-weight: 700;
+    }
+
+    .notif-pill {
+      background: var(--accent-orange);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .cat-filter-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+    }
+
+    .cat-chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .cat-chip.active {
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-orange));
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .category-block {
+      margin-bottom: 18px;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding: 0 2px;
+    }
+
+    .category-title {
+      font-size: 14px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .count-pill {
+      background: rgba(24, 168, 255, 0.16);
+      border: 1px solid rgba(24, 168, 255, 0.35);
+      color: #7cd0ff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .media-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .channel-thumb {
+      height: 76px;
+      background: linear-gradient(145deg, #162d57, #0b172e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--accent-gold);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 6px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .channel-thumb img {
+      max-width: 82%;
+      max-height: 58px;
+      object-fit: contain;
+    }
+
+    .poster-thumb {
+      height: 126px;
+      background-size: cover;
+      background-position: center;
+      background-color: #132547;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 24px;
+    }
+
+    .media-name {
+      padding: 8px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.35;
+      color: #eef4ff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .social-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .wa-card-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(37, 211, 102, 0.14);
+      border: 1px solid rgba(37, 211, 102, 0.45);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .wa-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #25d366;
+      color: #06140b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .playlist-item {
+      background: var(--bg-card-2);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .use-btn {
+      background: rgba(24, 168, 255, 0.18);
+      color: #82d3ff;
+      border: 1px solid rgba(24, 168, 255, 0.4);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .delete-btn {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 15, 0.84);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 90;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      max-height: 86vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+
+    .modal-title {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .close-modal-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .lang-option {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 11px 14px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .lang-option.selected {
+      border-color: var(--accent-orange);
+      background: rgba(255, 122, 0, 0.14);
+    }
+
+    .lang-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-flag {
+      font-size: 20px;
+    }
+
+    .player-box {
+      width: 100%;
+      border-radius: 14px;
+      background: #000;
+      margin-bottom: 12px;
+      max-height: 250px;
+    }
+
+    .external-open-btn {
+      display: inline-block;
+      margin-top: 8px;
+      background: rgba(24, 168, 255, 0.2);
+      border: 1px solid rgba(24, 168, 255, 0.45);
+      color: #9be0ff;
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .status-toast {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      background: rgba(24, 168, 255, 0.16);
+      border: 1px solid rgba(24, 168, 255, 0.45);
+      color: #cbeeff;
+      display: none;
+    }
+
+    .status-toast.show {
+      display: block;
+    }
+
+    .status-toast.error {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #fecaca;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(8, 18, 37, 0.96);
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      display: none;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 7px 6px 10px;
+      z-index: 60;
+    }
+
+    .bottom-nav.active {
+      display: grid;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px 2px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .nav-btn .nav-ico {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .nav-btn.active {
+      background: rgba(255, 184, 48, 0.18);
+      color: var(--accent-gold);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- شاشة تسجيل الدخول -->
+    <section id="loginScreen" class="login-screen">
+      <div class="login-top-actions">
+        <a href="https://wa.me/966530588498?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B4%D8%AA%D8%B1%D8%A7%D9%83%20%D8%A3%D9%88%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20VORTEETV" target="_blank" rel="noopener noreferrer" class="site-wa-pill">
+          <span class="site-wa-dot">✆</span>
+          <span>موقعنا</span>
+        </a>
+        <span style="font-size:11px; color:var(--text-muted); font-weight:700;">VORTEETV</span>
+      </div>
+
+      <div class="login-brand">
+        <img src="IMG-20261117-WA0000.jpg" alt="VORTEETV" class="brand-logo" onerror="this.style.display='none'" />
+        <div class="brand-title">VORTEE<span>TV</span></div>
+      </div>
+
+      <h1 class="screen-title">إنشاء قائمة تشغيل جديدة</h1>
+
+      <form id="loginForm">
+        <div class="field-group">
+          <input type="text" id="playlistNameInput" class="field-input" placeholder="اسم قائمة التشغيل" required />
+          <span class="field-icon">☰</span>
+        </div>
+
+        <div class="field-group">
+          <input type="text" id="usernameInput" class="field-input" placeholder="اسم المستخدم" required />
+          <span class="field-icon">👤</span>
+        </div>
+
+        <div class="field-group has-eye">
+          <input type="password" id="passwordInput" class="field-input" placeholder="كلمة المرور" required />
+          <button type="button" id="togglePassBtn" class="toggle-pass-btn" aria-label="إظهار أو إخفاء كلمة المرور">👁</button>
+          <span class="field-icon">🔒</span>
+        </div>
+
+        <div class="field-group">
+          <input type="text" id="serverUrlInput" class="field-input" placeholder="السيرفر / الهوست (مثال: http://domain.com:8080)" required />
+          <span class="field-icon">🔗</span>
+        </div>
+
+        <button type="submit" id="connectBtn" class="connect-btn">اتصال</button>
+      </form>
+
+      <div id="loginToast" class="status-toast"></div>
+      <p class="local-note">🔒 يتم تخزين جميع البيانات بأمان على جهازك</p>
+    </section>
+
+    <!-- التطبيق بعد تسجيل الدخول -->
+    <main id="mainApp" class="main-app">
+      <header class="top-bar">
+        <div class="top-brand-left">
+          <img src="IMG-20261117-WA0000.jpg" alt="VORTEETV" class="top-mini-logo" onerror="this.style.display='none'" />
+          <div>
+            <div class="top-title">VORTEE<span>TV</span></div>
+            <div class="top-sub" id="headerAccountSubtitle">حساب نشط</div>
+          </div>
+        </div>
+        <div class="top-right-tools">
+          <a href="https://wa.me/966530588498?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%D9%85%20%D9%85%D9%86%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20VORTEETV" target="_blank" rel="noopener noreferrer" class="site-wa-pill" style="padding:6px 11px; font-size:12px;">
+            <span class="site-wa-dot" style="width:19px; height:19px; font-size:11px;">✆</span>
+            <span>موقعنا</span>
+          </a>
+          <button type="button" id="toggleSearchBtn" class="search-mini-btn" aria-label="بحث">🔍</button>
+        </div>
+      </header>
+
+      <div id="searchBoxWrap" class="search-box-wrap">
+        <div class="field-group" style="margin-bottom:0;">
+          <input type="search" id="globalSearchInput" class="field-input" placeholder="ابحث في القنوات، الأفلام، أو المسلسلات..." />
+          <span class="field-icon">🔎</span>
+        </div>
+      </div>
+
+      <section id="homeView" class="page-view active">
+        <div class="account-card">
+          <div class="account-top">
+            <strong id="homeAccountTitle">VORTEETV الحساب</strong>
+            <span class="badge-active" id="homeRemainingBadge">الوقت المتبقي: 30 يوم</span>
+          </div>
+          <div class="account-meta">
+            <div>مزود الخدمة: <strong id="homeProviderText">VORTEETV</strong></div>
+            <div>الحالة: <strong style="color:#4ade80;" id="homeStatusText">متصل</strong></div>
+          </div>
+        </div>
+
+        <div class="section-label">الوصول السريع</div>
+        <div class="settings-box">
+          <button type="button" class="setting-row" onclick="switchMainTab('liveView')">
+            <div class="row-right">
+              <span class="row-icon">📺</span>
+              <div>
+                <div class="row-title">البث المباشر</div>
+                <div class="row-sub">القنوات المباشرة والباقات الرياضية</div>
+              </div>
+            </div>
+            <span>‹</span>
+          </button>
+          <button type="button" class="setting-row" onclick="switchMainTab('moviesView')">
+            <div class="row-right">
+              <span class="row-icon">🎬</span>
+              <div>
+                <div class="row-title">الأفلام</div>
+                <div class="row-sub">أحدث الأفلام والمكتبة الكاملة</div>
+              </div>
+            </div>
+            <span>‹</span>
+          </button>
+          <button type="button" class="setting-row" onclick="switchMainTab('seriesView')">
+            <div class="row-right">
+              <span class="row-icon">🎞️</span>
+              <div>
+                <div class="row-title">المسلسلات</div>
+                <div class="row-sub">المسلسلات العربية والعالمية</div>
+              </div>
+            </div>
+            <span>‹</span>
+          </button>
+          <a href="https://wa.me/966530588498?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%20%D9%85%D9%88%D9%82%D8%B9%D9%86%D8%A7%20VORTEETV" target="_blank" rel="noopener noreferrer" class="setting-row" style="text-decoration:none;">
+            <div class="row-right">
+              <span class="row-icon">💬</span>
+              <div>
+                <div class="row-title" style="color:#4ade80;">موقعنا (واتساب مباشر)</div>
+                <div class="row-sub">اضغط لمراسلتنا وطلب الاشتراك أو الدعم</div>
+              </div>
+            </div>
+            <span style="color:#4ade80;">‹</span>
+          </a>
+        </div>
+
+        <div class="section-label">قوائم التشغيل الرئيسية</div>
+        <div id="mainPlaylistsPreview"></div>
+      </section>
+
+      <section id="liveView" class="page-view">
+        <div id="liveCategoryChips" class="cat-filter-bar"></div>
+        <div id="liveCategoriesContainer"></div>
+      </section>
+
+      <section id="moviesView" class="page-view">
+        <div id="moviesCategoryChips" class="cat-filter-bar"></div>
+        <div id="moviesCategoriesContainer"></div>
+      </section>
+
+      <section id="seriesView" class="page-view">
+        <div id="seriesCategoryChips" class="cat-filter-bar"></div>
+        <div id="seriesCategoriesContainer"></div>
+      </section>
+
+      <section id="settingsView" class="page-view">
+        <h2 class="screen-title" style="margin-bottom:12px;">الإعدادات</h2>
+
+        <div class="account-card">
+          <div class="account-top">
+            <strong id="settingsAccountName">VORTEETV الحساب</strong>
+            <span class="badge-active" id="settingsRemainingText">30 يوم</span>
+          </div>
+          <div class="account-meta">
+            <div>مزود الخدمة: <span id="settingsProviderText">VORTEETV</span></div>
+            <div>حالة الاشتراك: <span id="settingsConnState" style="color:#4ade80;">نشط</span></div>
+          </div>
+        </div>
+
+        <div class="settings-box">
+          <button type="button" class="setting-row" id="notifBtn">
+            <div class="row-right">
+              <span class="row-icon">🔔</span>
+              <div>
+                <div class="row-title">الإشعارات</div>
+                <div class="row-sub" id="notifSub">2 جديد</div>
+              </div>
+            </div>
+            <span class="notif-pill" id="notifBadge">2</span>
+          </button>
+        </div>
+
+        <div class="section-label">المفضلة وسجل المشاهدة</div>
+        <div class="settings-box">
+          <button type="button" class="setting-row" onclick="showAppToast('تم فتح قائمة المفضلة')">
+            <div class="row-right">
+              <span class="row-icon">⭐</span>
+              <div class="row-title">المفضلة</div>
+            </div>
+            <span>‹</span>
+          </button>
+          <button type="button" class="setting-row" onclick="showAppToast('تم فتح سجل المشاهدة')">
+            <div class="row-right">
+              <span class="row-icon">🕒</span>
+              <div class="row-title">السجل</div>
+            </div>
+            <span>‹</span>
+          </button>
+          <button type="button" class="setting-row" onclick="showAppToast('تم فتح التنزيلات المحفوظة')">
+            <div class="row-right">
+              <span class="row-icon">⬇️</span>
+              <div>
+                <div class="row-title">التنزيلات</div>
+                <div class="row-sub">الأفلام والحلقات المحفوظة لاحقاً</div>
+              </div>
+            </div>
+            <span>‹</span>
+          </button>
+        </div>
+
+        <div class="section-label">المحتوى</div>
+        <div class="settings-box">
+          <button type="button" class="setting-row" id="refreshContentBtn">
+            <div class="row-right">
+              <span class="row-icon">🔄</span>
+              <div>
+                <div class="row-title">تحديث المحتوى</div>
+                <div class="row-sub" id="contentStatsText">جاري المزامنة...</div>
+              </div>
+            </div>
+            <span>‹</span>
+          </button>
+          <button type="button" class="setting-row" id="autoUpdateBtn">
+            <div class="row-right">
+              <span class="row-icon">🔁</span>
+              <div>
+                <div class="row-title">التحديث التلقائي</div>
+                <div class="row-sub" id="lastSyncText">آخر تحديث: الآن</div>
+              </div>
+            </div>
+            <span class="row-value" id="autoUpdateMode">يدوي فقط</span>
+          </button>
+        </div>
+
+        <div class="section-label">الإعدادات العامة</div>
+        <div class="settings-box">
+          <button type="button" class="setting-row" id="openLangModalBtn">
+            <div class="row-right">
+              <span class="row-icon">🌐</span>
+              <div class="row-title">لغة التطبيق</div>
+            </div>
+            <span class="row-value" id="currentLangDisplay">🇸🇦 العربية</span>
+          </button>
+
+          <button type="button" class="setting-row" id="playerEngineBtn">
+            <div class="row-right">
+              <span class="row-icon">▶️</span>
+              <div class="row-title">محرّك التشغيل</div>
+            </div>
+            <span class="row-value" id="playerEngineValue">MPV</span>
+          </button>
+
+          <button type="button" class="setting-row" id="toggleMyPlaylistsBtn">
+            <div class="row-right">
+              <span class="row-icon">📂</span>
+              <div>
+                <div class="row-title">قوائم التشغيل الخاصة بي</div>
+                <div class="row-sub" id="activePlaylistSubName">إدارة القوائم والعودة للقوائم الرئيسية</div>
+              </div>
+            </div>
+            <span>‹</span>
+          </button>
+        </div>
+
+        <div id="myPlaylistsPanel" style="display:none; margin-top:10px;">
+          <div class="settings-box" style="padding:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <strong style="font-size:13px;">قوائم التشغيل الخاصة بي</strong>
+              <button type="button" class="use-btn" onclick="openLoginForNewPlaylist()">+ إضافة / قوائم رئيسية</button>
+            </div>
+            <div id="settingsPlaylistsList"></div>
+          </div>
+        </div>
+
+        <div class="section-label">تواصل معنا</div>
+        <div class="social-row">
+          <a href="https://wa.me/966530588498?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D9%85%D8%B9%D9%83%D9%85%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20VORTEETV" target="_blank" rel="noopener noreferrer" class="wa-card-btn">
+            <span class="wa-badge">✆</span>
+            <div>
+              <div>واتساب</div>
+              <div style="font-size:11px; color:#bbf7d0; direction:ltr;">+966 53 058 8498</div>
+            </div>
+          </a>
+        </div>
+
+        <div id="appToast" class="status-toast"></div>
+      </section>
+    </main>
+  </div>
+
+  <nav id="bottomNav" class="bottom-nav" aria-label="التنقل السفلي">
+    <button type="button" class="nav-btn active" data-target="homeView">
+      <span class="nav-ico">🏠</span>
+      <span>الرئيسية</span>
+    </button>
+    <button type="button" class="nav-btn" data-target="liveView">
+      <span class="nav-ico">📺</span>
+      <span>البث المباشر</span>
+    </button>
+    <button type="button" class="nav-btn" data-target="moviesView">
+      <span class="nav-ico">🎬</span>
+      <span>أفلام</span>
+    </button>
+    <button type="button" class="nav-btn" data-target="seriesView">
+      <span class="nav-ico">🎞️</span>
+      <span>مسلسلات</span>
+    </button>
+    <button type="button" class="nav-btn" data-target="settingsView">
+      <span class="nav-ico">⚙️</span>
+      <span>الإعدادات</span>
+    </button>
+  </nav>
+
+  <div id="langModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title">اختر لغة التطبيق</div>
+        <button type="button" class="close-modal-btn" id="closeLangModalBtn">✕</button>
+      </div>
+      <div id="langOptionsList"></div>
+    </div>
+  </div>
+
+  <div id="playerModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title" id="playerModalTitle">تشغيل المحتوى</div>
+        <button type="button" class="close-modal-btn" id="closePlayerModalBtn">✕</button>
+      </div>
+      <video id="videoPlayerEl" class="player-box" controls playsinline></video>
+      <div id="playerInfoText" class="row-sub" style="font-size:12px; line-height:1.6;"></div>
+      <div id="playerExternalWrap"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var STORAGE_PLAYLISTS = "vorteetv_playlists_v5";
+      var STORAGE_SESSION = "vorteetv_session_v5";
+      var STORAGE_SETTINGS = "vorteetv_settings_v5";
+
+      var LANGUAGES = [
+        { code: "ar", flag: "🇸🇦", name: "العربية", dir: "rtl" },
+        { code: "en", flag: "🇺🇸", name: "English", dir: "ltr" },
+        { code: "fr", flag: "🇫🇷", name: "Français", dir: "ltr" },
+        { code: "es", flag: "🇪🇸", name: "Español", dir: "ltr" },
+        { code: "tr", flag: "🇹🇷", name: "Türkçe", dir: "ltr" },
+        { code: "de", flag: "🇩🇪", name: "Deutsch", dir: "ltr" },
+        { code: "it", flag: "🇮🇹", name: "Italiano", dir: "ltr" },
+        { code: "pt", flag: "🇵🇹", name: "Português", dir: "ltr" },
+        { code: "ru", flag: "🇷🇺", name: "Русский", dir: "ltr" },
+        { code: "id", flag: "🇮🇩", name: "Bahasa Indonesia", dir: "ltr" }
+      ];
+
+      var FALLBACK_CONTENT = {
+        live: [
+          {
+            catId: "tod",
+            catTitle: "TOD SPORT",
+            items: [
+              { streamId: 101, name: "Bein Tod 4K", tag: "4K", icon: "", url: "" },
+              { streamId: 102, name: "Bein Sport Tod 1", tag: "FHD", icon: "", url: "" },
+              { streamId: 103, name: "Bein Sport Tod 2", tag: "FHD", icon: "", url: "" }
+            ]
+          },
+          {
+            catId: "solo",
+            catTitle: "SOLO SPORT",
+            items: [
+              { streamId: 201, name: "BEE | SOLO SPORT HDR 4K", tag: "HDR", icon: "", url: "" },
+              { streamId: 202, name: "BEE | SOLO SPORT 1 HEVC", tag: "HEVC", icon: "", url: "" },
+              { streamId: 203, name: "BEE | SOLO SPORT 2 HEVC", tag: "HEVC", icon: "", url: "" }
+            ]
+          },
+          {
+            catId: "bein",
+            catTitle: "BEIN SPORT | BEE",
+            items: [
+              { streamId: 301, name: "Alwan Sport 1 4K", tag: "4K", icon: "", url: "" },
+              { streamId: 302, name: "Alwan Sport 2 4K", tag: "4K", icon: "", url: "" },
+              { streamId: 303, name: "Alwan Sport 3 4K", tag: "4K", icon: "", url: "" }
+            ]
+          }
+        ],
+        movies: [
+          {
+            catId: "m2025",
+            catTitle: "ENGLISH MOVIES 2025",
+            items: [
+              { streamId: 401, ext: "mp4", name: "Nobody 2 (2025)", poster: "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&q=70", url: "" },
+              { streamId: 402, ext: "mp4", name: "The Florist (2026)", poster: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&q=70", url: "" },
+              { streamId: 403, ext: "mp4", name: "Latin Blood (2025)", poster: "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=400&q=70", url: "" }
+            ]
+          },
+          {
+            catId: "m2024",
+            catTitle: "ENGLISH MOVIES 2024",
+            items: [
+              { streamId: 404, ext: "mp4", name: "End Times (2023)", poster: "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=400&q=70", url: "" },
+              { streamId: 405, ext: "mp4", name: "Guardians of Galaxy", poster: "https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=400&q=70", url: "" },
+              { streamId: 406, ext: "mp4", name: "Baghead (2024)", poster: "https://images.unsplash.com/photo-1518676590629-3dcbd9c5a5c9?w=400&q=70", url: "" }
+            ]
+          }
+        ],
+        series: [
+          {
+            catId: "s_new",
+            catTitle: "المسلسلات المضافة مؤخراً",
+            items: [
+              { streamId: 501, name: "Ben 10 (2016) مدبلج", poster: "https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?w=400&q=70", url: "" },
+              { streamId: 502, name: "Sunshine Through The Rain", poster: "https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=400&q=70", url: "" },
+              { streamId: 503, name: "Ben 10 Omniverse", poster: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=400&q=70", url: "" }
+            ]
+          },
+          {
+            catId: "s_tr",
+            catTitle: "تركية مترجمة تعرض الآن",
+            items: [
+              { streamId: 504, name: "ورود وذنوب", poster: "https://images.unsplash.com/photo-1585647347384-2593bc35786b?w=400&q=70", url: "" },
+              { streamId: 505, name: "حب البحر الأسود", poster: "https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?w=400&q=70", url: "" },
+              { streamId: 506, name: "هذا البحر سوف يفيض", poster: "https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?w=400&q=70", url: "" }
+            ]
+          }
+        ]
+      };
+
+      var activeCatalog = JSON.parse(JSON.stringify(FALLBACK_CONTENT));
+      var selectedCats = { live: "ALL", movies: "ALL", series: "ALL" };
+      var hlsInstance = null;
+
+      var defaultSettings = {
+        notifCount: 2,
+        autoUpdateMode: "يدوي فقط",
+        lastSync: "الآن",
+        langCode: "ar",
+        player: "MPV",
+        liveCount: 0,
+        moviesCount: 0,
+        seriesCount: 0
+      };
+
+      function loadJSON(key, fallback) {
+        try {
+          var val = localStorage.getItem(key);
+          return val ? JSON.parse(val) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function saveJSON(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {}
+      }
+
+      function getSettings() {
+        return Object.assign({}, defaultSettings, loadJSON(STORAGE_SETTINGS, {}));
+      }
+
+      function updateSettings(patch) {
+        var next = Object.assign({}, getSettings(), patch);
+        saveJSON(STORAGE_SETTINGS, next);
+        renderSettingsUI();
+        return next;
+      }
+
+      function getPlaylists() {
+        var list = loadJSON(STORAGE_PLAYLISTS, []);
+        return Array.isArray(list) ? list : [];
+      }
+
+      function setPlaylists(list) {
+        saveJSON(STORAGE_PLAYLISTS, list);
+      }
+
+      function getActiveSession() {
+        var s = loadJSON(STORAGE_SESSION, null);
+        if (s && s.name && s.username && s.server) return s;
+        return null;
+      }
+
+      function setActiveSession(session) {
+        saveJSON(STORAGE_SESSION, session);
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      var passInput = document.getElementById("passwordInput");
+      document.getElementById("togglePassBtn").addEventListener("click", function () {
+        passInput.type = passInput.type === "password" ? "text" : "password";
+      });
+
+      function showLoginToast(msg, isError) {
+        var el = document.getElementById("loginToast");
+        el.textContent = msg;
+        el.className = isError ? "status-toast show error" : "status-toast show";
+      }
+
+      var toastTimer = null;
+      function showAppToast(msg, isError) {
+        var el = document.getElementById("appToast");
+        el.textContent = msg;
+        el.className = isError ? "status-toast show error" : "status-toast show";
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.className = "status-toast";
+        }, 3600);
+      }
+
+      function fetchJsonWithTimeout(url, timeoutMs) {
+        return new Promise(function (resolve) {
+          var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+          var timer = setTimeout(function () {
+            if (controller) controller.abort();
+            resolve({ error: "انتهت مهلة الاتصال بالسيرفر" });
+          }, timeoutMs || 4500);
+
+          fetch(url, controller ? { signal: controller.signal } : {})
+            .then(function (res) {
+              clearTimeout(timer);
+              if (!res.ok) {
+                resolve({ error: "خطأ HTTP " + res.status });
+                return;
+              }
+              return res.json().then(function (data) {
+                resolve({ data: data });
+              });
+            })
+            .catch(function () {
+              clearTimeout(timer);
+              resolve({ error: "تعذر الاتصال المباشر بالسيرفر من المتصفح" });
+            });
+        });
+      }
+
+      function syncSubscriptionContent(session) {
+        if (!session || !session.server || !session.username || !session.password) {
+          return Promise.resolve({ ok: false, error: "بيانات الاشتراك ناقصة" });
+        }
+
+        var cleanBase = session.server.replace(/\/+$/, "");
+        var authQuery = "username=" + encodeURIComponent(session.username) + "&password=" + encodeURIComponent(session.password);
+        var baseApi = cleanBase + "/player_api.php?" + authQuery;
+
+        return fetchJsonWithTimeout(baseApi, 4500).then(function (infoResp) {
+          if (infoResp.error || !infoResp.data || !infoResp.data.user_info) {
+            return { ok: false, error: infoResp.error || "لم يتم استلام بيانات الاشتراك" };
+          }
+
+          if (infoResp.data.user_info.auth === 0) {
+            return { ok: false, authFailed: true, error: "خطأ في اسم المستخدم أو كلمة المرور" };
+          }
+
+          var updatedSession = Object.assign({}, session);
+          if (infoResp.data.user_info.exp_date) {
+            var expMs = Number(infoResp.data.user_info.exp_date) * 1000;
+            if (!isNaN(expMs) && expMs > 0) {
+              var daysLeft = Math.max(0, Math.ceil((expMs - Date.now()) / (1000 * 60 * 60 * 24)));
+              updatedSession.remainingDays = daysLeft + " يوم";
+            }
+          }
+          setActiveSession(updatedSession);
+          syncSessionTexts(updatedSession);
+
+          return Promise.all([
+            fetchJsonWithTimeout(baseApi + "&action=get_live_categories", 5000),
+            fetchJsonWithTimeout(baseApi + "&action=get_live_streams", 6000),
+            fetchJsonWithTimeout(baseApi + "&action=get_vod_categories", 5000),
+            fetchJsonWithTimeout(baseApi + "&action=get_vod_streams", 6000),
+            fetchJsonWithTimeout(baseApi + "&action=get_series_categories", 5000),
+            fetchJsonWithTimeout(baseApi + "&action=get_series", 6000)
+          ]).then(function (results) {
+            var liveCatsR = results[0];
+            var liveStreamsR = results[1];
+            var vodCatsR = results[2];
+            var vodStreamsR = results[3];
+            var seriesCatsR = results[4];
+            var seriesListR = results[5];
+
+            var liveStreams = Array.isArray(liveStreamsR.data) ? liveStreamsR.data : [];
+            var vodStreams = Array.isArray(vodStreamsR.data) ? vodStreamsR.data : [];
+            var seriesList = Array.isArray(seriesListR.data) ? seriesListR.data : [];
+
+            if (liveStreams.length > 0) {
+              var liveCatMap = {};
+              if (Array.isArray(liveCatsR.data)) {
+                liveCatsR.data.forEach(function (c) { liveCatMap[String(c.category_id)] = c.category_name; });
+              }
+              var liveGrouped = {};
+              liveStreams.forEach(function (st) {
+                var cid = String(st.category_id || "other");
+                var cname = liveCatMap[cid] || "قنوات البث المباشر";
+                if (!liveGrouped[cid]) liveGrouped[cid] = { catId: cid, catTitle: cname, items: [] };
+                liveGrouped[cid].items.push({
+                  streamId: st.stream_id,
+                  name: st
